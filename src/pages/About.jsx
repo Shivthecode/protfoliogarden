@@ -54,6 +54,54 @@ const About = () => {
     </svg>
   );
 
+  // --- Image Ke Peeche Wali Leaves (New Component) ---
+  const BackgroundLeaves = () => (
+    <>
+      {/* Left Glowing Plant Branch */}
+      <motion.svg
+        animate={{ rotate: [-3, 3, -3], transformOrigin: 'bottom center' }}
+        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute -left-16 md:-left-24 top-1/4 w-32 md:w-48 h-auto z-0 drop-shadow-[0_0_20px_rgba(34,197,94,0.3)] pointer-events-none"
+        viewBox="0 0 200 300"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M150 300 Q120 150 180 0" stroke="#16a34a" strokeWidth="4" strokeLinecap="round"/>
+        <path d="M140 220 Q70 200 90 120 Q130 140 145 190" fill="#15803d"/>
+        <path d="M145 150 Q50 120 80 40 Q130 70 155 120" fill="#16a34a"/>
+        <path d="M165 80 Q100 40 140 -20 Q180 10 175 60" fill="#22c55e"/>
+      </motion.svg>
+
+      {/* Right Glowing Plant Branch */}
+      <motion.svg
+        animate={{ rotate: [3, -3, 3], transformOrigin: 'bottom center' }}
+        transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+        className="absolute -right-16 md:-right-24 bottom-16 w-28 md:w-40 h-auto z-0 drop-shadow-[0_0_20px_rgba(34,197,94,0.3)] pointer-events-none"
+        viewBox="0 0 200 300"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M50 300 Q80 150 20 0" stroke="#16a34a" strokeWidth="4" strokeLinecap="round"/>
+        <path d="M60 220 Q130 200 110 120 Q70 140 55 190" fill="#15803d"/>
+        <path d="M55 150 Q150 120 120 40 Q70 70 45 120" fill="#16a34a"/>
+        <path d="M35 80 Q100 40 60 -20 Q20 10 25 60" fill="#22c55e"/>
+      </motion.svg>
+
+      {/* Base Foliage behind image bottom */}
+      <svg className="absolute -bottom-10 -inset-x-12 w-[calc(100%+6rem)] h-32 z-0 text-green-900/30 pointer-events-none" viewBox="0 0 500 100" preserveAspectRatio="none">
+        <path d="M40,65 C30,45 60,45 50,65 C40,75 30,75 40,65 Z" fill="#15803d" opacity="0.8" />
+        <path d="M120,85 C110,65 140,65 130,85 C120,95 110,95 120,85 Z" fill="#16a34a" opacity="0.7" />
+        <path d="M380,85 C370,65 400,65 390,85 C380,95 370,95 380,85 Z" fill="#16a34a" opacity="0.6" />
+        <path d="M450,55 C440,35 470,35 460,55 C450,65 440,65 450,55 Z" fill="#22c55e" opacity="0.5" />
+      </svg>
+
+      {/* Magical Floating Particles */}
+      <motion.div animate={{ y: [-15, 15, -15], opacity: [0.3, 0.8, 0.3] }} transition={{ duration: 4, repeat: Infinity }} className="absolute top-1/4 -left-8 w-2 h-2 bg-green-300 rounded-full shadow-[0_0_10px_#86efac] z-0" />
+      <motion.div animate={{ y: [15, -15, 15], opacity: [0.2, 0.7, 0.2] }} transition={{ duration: 5, repeat: Infinity, delay: 1 }} className="absolute bottom-1/3 -right-6 w-1.5 h-1.5 bg-yellow-200 rounded-full shadow-[0_0_10px_#fef08a] z-0" />
+      <motion.div animate={{ scale: [1, 1.5, 1], opacity: [0.1, 0.5, 0.1] }} transition={{ duration: 3, repeat: Infinity, delay: 0.5 }} className="absolute top-10 right-10 w-1 h-1 bg-white rounded-full shadow-[0_0_8px_#ffffff] z-0" />
+    </>
+  );
+
   return (
     <section className="relative w-full min-h-screen bg-[#050806] flex items-center justify-center py-24 px-6 lg:px-20 overflow-hidden">
       
@@ -128,27 +176,33 @@ const About = () => {
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, margin: "-100px" }}
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="lg:col-span-5 relative flex items-center justify-center lg:justify-end mt-10 lg:mt-0"
+            className="lg:col-span-5 relative flex items-center justify-center lg:justify-end mt-16 lg:mt-0"
           >
-            <div className="relative w-full max-w-[400px] aspect-[4/5] rounded-[2rem] border border-green-500/20 overflow-hidden shadow-[0_0_40px_rgba(34,197,94,0.1)]">
+            {/* WRAPPER DIV for Image and Leaves Layering */}
+            <div className="relative w-full max-w-[400px]">
               
-              {/* Profile Image (Replace 'your-image.png' with your actual image path in public folder) */}
-              <img 
-                src="https://ik.imagekit.io/klckzpsqv/shivwithai.jpg" 
-                alt="Shivansh - Full Stack Developer" 
-                className="w-full h-full object-cover"
-              />
+              {/* Leaves positioned behind the image (z-0) */}
+              <BackgroundLeaves />
               
-              {/* Subtle Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#050806] via-transparent to-transparent opacity-90"></div>
+              {/* Image Container (z-10 ensures it stays above the leaves) */}
+              <div className="relative z-10 w-full aspect-[4/5] rounded-[2rem] border border-green-500/20 overflow-hidden shadow-[0_0_40px_rgba(34,197,94,0.15)] bg-[#050806]">
+                <img 
+                  src="https://ik.imagekit.io/klckzpsqv/shivwithai.jpg" 
+                  alt="Shivansh - Full Stack Developer" 
+                  className="w-full h-full object-cover"
+                />
+                
+                {/* Subtle Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#050806] via-transparent to-transparent opacity-90"></div>
 
-              {/* Quote Box overlaying the image */}
-              <div className="absolute bottom-0 left-0 w-full p-8 z-10">
-                <div className="flex gap-4">
-                  <div className="mt-1"><QuoteIcon /></div>
-                  <p className="text-gray-300 text-sm leading-relaxed font-medium">
-                    Just like a garden needs time to grow, so does success.
-                  </p>
+                {/* Quote Box overlaying the image */}
+                <div className="absolute bottom-0 left-0 w-full p-8 z-20">
+                  <div className="flex gap-4">
+                    <div className="mt-1"><QuoteIcon /></div>
+                    <p className="text-gray-300 text-sm leading-relaxed font-medium">
+                      Just like a garden needs time to grow, so does success.
+                    </p>
+                  </div>
                 </div>
               </div>
 
