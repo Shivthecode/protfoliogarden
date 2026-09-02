@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useNavigate, Link } from 'react-router-dom';
 
 const Navbar = () => {
   const [active, setActive] = useState('Home');
   const [isOpen, setIsOpen] = useState(false);
+  const navigate = useNavigate();
   const navLinks = ['Home', 'About', 'Skills', 'Projects', 'Journey', 'Contact'];
 
   return (
     <nav className="fixed top-0 left-0 w-full bg-[#050806]/50 backdrop-blur-lg px-6 md:px-8 py-4 flex items-center justify-between font-sans border-b border-white/10 z-50 transition-all duration-300 shadow-sm shadow-black/20">
       
-      {/* Logo Section */}
-      <div className="flex items-center gap-3 cursor-pointer relative z-50">
+      {/* Logo Section with Integrated Login Logic */}
+      <Link to="/login" title="Master Gardener Login" className="flex items-center gap-3 cursor-pointer relative z-50 group no-underline">
         <svg 
           xmlns="http://www.w3.org/2000/svg" 
           width="28" 
@@ -21,7 +23,7 @@ const Navbar = () => {
           strokeWidth="2" 
           strokeLinecap="round" 
           strokeLinejoin="round" 
-          className="text-[#65a30d]"
+          className="text-[#65a30d] group-hover:scale-110 transition-transform duration-300"
         >
           <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
           <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
@@ -29,7 +31,7 @@ const Navbar = () => {
         <span className="text-white text-xl font-bold tracking-wide">
           Portfolio <span className="text-[#65a30d]">Garden</span>
         </span>
-      </div>
+      </Link>
 
       {/* Desktop Navigation Links */}
       <ul className="hidden md:flex items-center gap-8">
@@ -88,7 +90,7 @@ const Navbar = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 w-full bg-[#050806]/80 backdrop-blur-xl border-b border-white/5 shadow-2xl shadow-black/50 py-8 flex flex-col items-center gap-6 md:hidden z-40"
+            className="absolute top-full left-0 w-full bg-[#050806]/90 backdrop-blur-xl border-b border-white/5 shadow-2xl shadow-black/50 py-8 flex flex-col items-center gap-6 md:hidden z-40"
           >
             <ul className="flex flex-col items-center gap-6">
               {navLinks.map((link) => (
@@ -122,6 +124,15 @@ const Navbar = () => {
             <button className="flex items-center gap-2 px-6 py-2.5 rounded-lg bg-[#65a30d]/10 border border-[#65a30d] text-[#65a30d] hover:bg-[#65a30d] hover:text-[#050806] font-medium transition-all">
               Let's Connect <span className="text-lg">🌿</span>
             </button>
+
+            {/* Mobile Secret Login Link */}
+            <Link 
+              to="/login" 
+              onClick={() => setIsOpen(false)}
+              className="text-xs text-gray-500 hover:text-green-500 transition-colors mt-2"
+            >
+              🌱 Admin Portal Access
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>

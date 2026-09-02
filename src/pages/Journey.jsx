@@ -77,7 +77,7 @@ const Journey = () => {
   ];
 
   return (
-    <section className="relative w-full min-h-screen bg-[#050806] py-24 px-6 lg:px-20 overflow-hidden flex justify-center">
+    <section className="relative w-full min-h-screen bg-[#050806] py-24 px-6 lg:px-20 overflow-hidden flex justify-center sticky top-0 z-40 shadow-[0_-20px_40px_rgba(0,0,0,0.9)]">
       
       {/* Background Ambience */}
       <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-green-900/10 rounded-full blur-[120px] pointer-events-none z-0"></div>

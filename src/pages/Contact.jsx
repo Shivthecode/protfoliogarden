@@ -18,7 +18,7 @@ const Contact = () => {
   );
 
   const MailIcon = () => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#22c55e" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
       <rect x="2" y="4" width="20" height="16" rx="2"></rect>
       <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
     </svg>
@@ -30,7 +30,7 @@ const Contact = () => {
       <motion.svg
         animate={{ rotate: [-2, 2, -2], transformOrigin: 'bottom left' }}
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute -bottom-10 -left-10 w-48 h-auto z-0 drop-shadow-[0_0_15px_rgba(34,197,94,0.15)] pointer-events-none opacity-40"
+        className="absolute -bottom-10 -left-10 w-36 sm:w-48 h-auto z-0 drop-shadow-[0_0_15px_rgba(34,197,94,0.15)] pointer-events-none opacity-30 sm:opacity-40"
         viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg"
       >
         <path d="M150 300 Q120 150 180 0" stroke="#16a34a" strokeWidth="3" strokeLinecap="round"/>
@@ -42,7 +42,7 @@ const Contact = () => {
       <motion.svg
         animate={{ rotate: [2, -2, 2], transformOrigin: 'bottom right' }}
         transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-        className="absolute -bottom-10 -right-10 w-48 h-auto z-0 drop-shadow-[0_0_15px_rgba(34,197,94,0.15)] pointer-events-none opacity-40"
+        className="absolute -bottom-10 -right-10 w-36 sm:w-48 h-auto z-0 drop-shadow-[0_0_15px_rgba(34,197,94,0.15)] pointer-events-none opacity-30 sm:opacity-40"
         viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg"
       >
         <path d="M50 300 Q80 150 20 0" stroke="#16a34a" strokeWidth="3" strokeLinecap="round"/>
@@ -54,10 +54,10 @@ const Contact = () => {
   );
 
   return (
-    <section className="relative w-full min-h-screen bg-[#050806] flex items-center justify-center py-24 px-6 lg:px-20 overflow-hidden">
+    <section className="relative w-full min-h-screen bg-[#050806] flex items-center justify-center py-20 px-5 sm:px-10 lg:px-20 overflow-hidden">
       
       {/* Background Ambience */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-green-900/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] sm:w-[500px] lg:w-[600px] h-[350px] sm:h-[500px] lg:h-[600px] bg-green-900/10 rounded-full blur-[100px] sm:blur-[120px] pointer-events-none z-0"></div>
       
       {/* Decorative Plants & Fireflies */}
       <CornerPlants />
@@ -72,17 +72,17 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12 flex flex-col items-center"
+          className="text-center mb-10 sm:mb-12 flex flex-col items-center"
         >
-          <div className="flex items-center gap-2 mb-4">
-            <span className="text-sm text-green-500 font-medium tracking-wide flex items-center gap-2">
+          <div className="flex items-center gap-2 mb-3 sm:mb-4">
+            <span className="text-xs sm:text-sm text-green-500 font-medium tracking-wide flex items-center gap-2">
               <LeafIcon /> Get In Touch
             </span>
           </div>
-          <h2 className="text-5xl md:text-6xl font-bold text-white mb-4 tracking-tight">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-3 sm:mb-4 tracking-tight">
             Let's <span className="text-green-500">Connect.</span>
           </h2>
-          <p className="text-gray-400 text-lg font-light max-w-lg mx-auto leading-relaxed">
+          <p className="text-gray-400 text-base sm:text-lg font-light max-w-md sm:max-w-lg mx-auto leading-relaxed px-2">
             Have a project in mind? Plant a seed in my inbox and let's grow it into something amazing together.
           </p>
         </motion.div>
@@ -93,59 +93,59 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="max-w-2xl mx-auto w-full relative"
+          className="max-w-2xl mx-auto w-full relative px-2 sm:px-0"
         >
           {/* Subtle glowing border wrapper */}
           <div className="absolute inset-0 bg-gradient-to-r from-green-500/20 via-transparent to-green-500/20 rounded-2xl blur-md opacity-50"></div>
           
-          <form className="relative bg-white/[0.02] p-8 md:p-10 rounded-2xl border border-white/5 backdrop-blur-xl flex flex-col gap-6 shadow-[0_0_40px_rgba(0,0,0,0.5)]">
+          <form className="relative bg-white/[0.02] p-6 sm:p-8 md:p-10 rounded-2xl border border-white/5 backdrop-blur-xl flex flex-col gap-5 sm:gap-6 shadow-[0_0_40px_rgba(0,0,0,0.5)]">
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-medium text-gray-300 ml-1">Your Name</label>
+                <label className="text-xs sm:text-sm font-medium text-gray-300 ml-1">Your Name</label>
                 <input 
                   type="text" 
-                  className="w-full bg-[#050806]/50 border border-white/10 rounded-xl px-5 py-3.5 text-white placeholder-gray-600 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500/50 transition-all duration-300"
-                  placeholder="John Doe"
+                  className="w-full bg-[#050806]/50 border border-white/10 rounded-xl px-4 sm:px-5 py-3 sm:py-3.5 text-sm sm:text-base text-white placeholder-gray-600 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500/50 transition-all duration-300"
+                  placeholder="Shivansh"
                 />
               </div>
               
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-medium text-gray-300 ml-1">Your Email</label>
+                <label className="text-xs sm:text-sm font-medium text-gray-300 ml-1">Your Email</label>
                 <input 
                   type="email" 
-                  className="w-full bg-[#050806]/50 border border-white/10 rounded-xl px-5 py-3.5 text-white placeholder-gray-600 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500/50 transition-all duration-300"
-                  placeholder="john@example.com"
+                  className="w-full bg-[#050806]/50 border border-white/10 rounded-xl px-4 sm:px-5 py-3 sm:py-3.5 text-sm sm:text-base text-white placeholder-gray-600 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500/50 transition-all duration-300"
+                  placeholder="shivnansh@example.com"
                 />
               </div>
             </div>
 
             <div className="flex flex-col gap-2">
-              <label className="text-sm font-medium text-gray-300 ml-1">Message</label>
+              <label className="text-xs sm:text-sm font-medium text-gray-300 ml-1">Message</label>
               <textarea 
-                rows="5"
-                className="w-full bg-[#050806]/50 border border-white/10 rounded-xl px-5 py-4 text-white placeholder-gray-600 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500/50 transition-all duration-300 resize-none"
+                rows="4"
+                className="w-full bg-[#050806]/50 border border-white/10 rounded-xl px-4 sm:px-5 py-3.5 sm:py-4 text-sm sm:text-base text-white placeholder-gray-600 focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500/50 transition-all duration-300 resize-none"
                 placeholder="Hello! I'd like to talk about..."
               ></textarea>
             </div>
 
             <button 
               type="button"
-              className="mt-4 flex items-center justify-center gap-2 w-full bg-green-600 hover:bg-green-500 text-white font-medium py-4 rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(34,197,94,0.2)] hover:shadow-[0_0_30px_rgba(34,197,94,0.4)] hover:-translate-y-1"
+              className="mt-2 flex items-center justify-center gap-2 w-full bg-green-600 hover:bg-green-500 text-white font-medium py-3.5 sm:py-4 rounded-xl transition-all duration-300 shadow-[0_0_20px_rgba(34,197,94,0.2)] hover:shadow-[0_0_30px_rgba(34,197,94,0.4)] hover:-translate-y-1 text-sm sm:text-base"
             >
               Send Message <SendIcon />
             </button>
           </form>
 
           {/* Direct Email Option */}
-          <div className="mt-8 flex items-center justify-center gap-3 text-gray-400 text-sm font-light">
-            <span className="w-8 h-[1px] bg-white/10"></span>
+          <div className="mt-8 flex items-center justify-center gap-3 text-gray-400 text-xs sm:text-sm font-light">
+            <span className="w-6 sm:w-8 h-[1px] bg-white/10"></span>
             Or email me directly at
-            <span className="w-8 h-[1px] bg-white/10"></span>
+            <span className="w-6 sm:w-8 h-[1px] bg-white/10"></span>
           </div>
           <div className="mt-4 flex justify-center">
-            <a href="mailto:hello@example.com" className="flex items-center gap-2 text-gray-300 hover:text-green-400 transition-colors font-medium bg-white/[0.02] border border-white/5 px-6 py-2.5 rounded-full">
-              <MailIcon /> hello@example.com
+            <a href="mailto:shivansh@example.com" className="flex items-center gap-2 text-gray-300 hover:text-green-400 transition-colors font-medium text-xs sm:text-sm bg-white/[0.02] border border-white/5 px-5 sm:px-6 py-2.5 rounded-full">
+              <MailIcon /> shivansh@example.com
             </a>
           </div>
 
